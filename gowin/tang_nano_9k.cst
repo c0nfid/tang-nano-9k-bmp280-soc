@@ -1,0 +1,60 @@
+// Назначение выводов Tang Nano 9K для soc_top.
+// Выводы и стандарты ввода-вывода взяты из проекта, проверенного на этой плате
+// (BH1750 + экран 1.14" + UART, 07.11.2026). Гребёнка припаяна только у правого нижнего
+// угла (у HDMI): выводы 31, 32, GND, 3V3.
+
+// Такт 27 МГц
+IO_LOC  "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// Кнопка S2 (надпись на плате), банк 3 — 1,8 В, 0 = нажата. На входе RC-цепочка платы.
+// Кнопка S1 (вывод 4) — служебный вывод JTAGSEL_N, в проекте не используется.
+IO_LOC  "btn_user_n" 3;
+IO_PORT "btn_user_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+
+// UART через встроенный USB-мост BL702 (на ПК — COM-порт, 115200 8N1)
+IO_LOC  "uart_tx" 17;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "uart_rx" 18;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// I2C: датчик BMP280/BME280 (модуль GY-BME/PB280), правый ряд у HDMI.
+// Открытый сток (логика выводит только 0 или Z). Подтяжки 3,3 В стоят на модуле датчика;
+// слабая внутренняя подтяжка ПЛИС оставлена включённой на случай модуля без них.
+IO_LOC  "i2c_scl" 31;
+IO_PORT "i2c_scl" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "i2c_sda" 32;
+IO_PORT "i2c_sda" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// Светодиоды на плате, банк 3 — 1,8 В, горят при 0
+IO_LOC  "led[0]" 10;
+IO_PORT "led[0]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "led[1]" 11;
+IO_PORT "led[1]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "led[2]" 13;
+IO_PORT "led[2]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "led[3]" 14;
+IO_PORT "led[3]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "led[4]" 15;
+IO_PORT "led[4]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "led[5]" 16;
+IO_PORT "led[5]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=4;
+
+// Экран 1.14" SPI (ST7789) на шлейфе. Нужны опции «SSPI / MSPI as regular IO».
+IO_LOC  "lcd_resetn" 47;
+IO_PORT "lcd_resetn" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "lcd_clk" 76;
+IO_PORT "lcd_clk" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "lcd_cs" 48;
+IO_PORT "lcd_cs" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "lcd_rs" 49;
+IO_PORT "lcd_rs" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "lcd_data" 77;
+IO_PORT "lcd_data" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// Выходы нагрузки (свободные выводы левого ряда, гребёнка там не припаяна).
+// Состояние нагрузки видно на светодиодах 4 (включена) и 5 (ШИМ).
+IO_LOC  "load_out" 28;
+IO_PORT "load_out" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC  "load_pwm" 29;
+IO_PORT "load_pwm" IO_TYPE=LVCMOS33 DRIVE=8;

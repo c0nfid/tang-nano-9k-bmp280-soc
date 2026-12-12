@@ -1,0 +1,14 @@
+build/
+pc/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Gowin IDE / build artifacts (keep gowin/impl/project_process_config.json)
+gowin/plis_soc.gprj.user
+gowin/impl/gwsynthesis/
+gowin/impl/pnr/
+gowin/impl/temp/
+gowin/impl/gw_sh.log
+gowin/impl/plis_soc_process_config.json

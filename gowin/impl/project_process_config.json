@@ -1,0 +1,16 @@
+{
+ "Synthesize_tool": "GowinSyn",
+ "TopModule": "soc_top",
+ "OUTPUT_BASE_NAME": "plis_soc",
+ "Verilog_Standard": "Vlg_Std_Sysv2017",
+ "VHDL_Standard": "VHDL_Std_1993",
+ "MSPI": true,
+ "SSPI": true,
+ "JTAG": false,
+ "READY": false,
+ "DONE": false,
+ "RECONFIG_N": false,
+ "Unused_Pin": "As_input_tri_stated_with_pull_up",
+ "Run_Timing_Driven": true,
+ "Process_Configuration_Verion": "1.0"
+}
